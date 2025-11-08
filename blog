@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buldi — Блог</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --text: #222;
+      --accent: #0077ff;
+      --card-bg: #fff;
+      --border: #ddd;
+    }
+
+    body.dark {
+      --bg: #1c1f26;
+      --text: #e0e0e0;
+      --accent: #4da3ff;
+      --card-bg: #2a2e37;
+      --border: #3a3f49;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition:
+        background-color 0.6s ease,
+        color 0.6s ease;
+    }
+
+    header {
+      text-align: center;
+      padding: 60px 20px 40px;
+      background: linear-gradient(135deg, var(--accent), #3a8df5);
+      color: white;
+      position: relative;
+      transition: background 0.8s ease;
+    }
+
+    body.dark header {
+      background: linear-gradient(135deg, #274b7a, #1e334f);
+    }
+
+    .avatar {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      color: var(--accent);
+      font-weight: bold;
+      transition: background-color 0.6s ease, color 0.6s ease;
+    }
+
+    h1 {
+      font-size: 2.2em;
+      margin-bottom: 8px;
+      transition: color 0.6s ease;
+    }
+
+    h2 {
+      font-size: 1.2em;
+      font-weight: normal;
+      opacity: 0.9;
+      transition: color 0.6s ease;
+    }
+
+    main {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 20px;
+      transition: color 0.6s ease;
+    }
+
+    article {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 25px;
+      margin-bottom: 25px;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.05);
+      transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.6s ease,
+        border-color 0.6s ease;
+    }
+
+    article:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    article h3 {
+      color: var(--accent);
+      margin-bottom: 10px;
+      transition: color 0.6s ease;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      font-size: 0.9em;
+      color: #777;
+      transition: color 0.6s ease;
+    }
+
+    body.dark footer {
+      color: #aaa;
+    }
+
+    /* Кнопка переключателя */
+    .theme-toggle {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      border-radius: 20px;
+      width: 48px;
+      height: 26px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      transform: scale(1.1);
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .theme-toggle span {
+      font-size: 14px;
+      color: #fff;
+      transition: opacity 0.5s ease;
+    }
+
+    .theme-toggle .sun {
+      opacity: 1;
+    }
+
+    .theme-toggle .moon {
+      opacity: 0.5;
+    }
+
+    body.dark .theme-toggle .sun {
+      opacity: 0.5;
+    }
+
+    body.dark .theme-toggle .moon {
+      opacity: 1;
+    }
+
+    @keyframes fadeTheme {
+      0% { opacity: 0.6; }
+      50% { opacity: 0.8; }
+      100% { opacity: 1; }
+    }
+
+    body.animating {
+      animation: fadeTheme 0.8s ease;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 40px 10px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+      .avatar {
+        width: 90px;
+        height: 90px;
+        font-size: 36px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">
+      <span class="sun">☀️</span><span class="moon">🌙</span>
+    </button>
+    <div class="avatar">B</div>
+
+Genok, [08.11.2025 18:36]
+<h1>Buldi</h1>
+    <h2>Добро пожаловать в мой блог</h2>
+  </header>
+
+  <main>
+    <article>
+      <h3>Первый пост</h3>
+      <p>Привет! Это мой первый пост в этом блоге. Здесь я буду делиться мыслями, идеями и наблюдениями о технологиях, работе и жизни.</p>
+    </article>
+
+    <article>
+      <h3>Как я начал свой путь</h3>
+      <p>В этом посте я расскажу, как пришёл к тому, чем занимаюсь сегодня. Возможно, мой опыт поможет кому-то найти своё направление.</p>
+    </article>
+
+    <article>
+      <h3>Будущее этого блога</h3>
+      <p>Я планирую публиковать здесь интересные заметки, статьи и, возможно, небольшие проекты. Подписывайтесь, чтобы не пропустить!</p>
+    </article>
+  </main>
+
+  <footer>
+    © 2025 Buldi. Все права защищены.
+  </footer>
+
+  <script>
+    const toggleButton = document.getElementById('themeToggle');
+    const body = document.body;
+
+    // Проверяем сохранённую тему
+    if (localStorage.getItem('theme') === 'dark') {
+      body.classList.add('dark');
+    }
+
+    toggleButton.addEventListener('click', () => {
+      body.classList.add('animating');
+      setTimeout(() => body.classList.remove('animating'), 800);
+      body.classList.toggle('dark');
+      localStorage.setItem('theme', body.classList.contains('dark') ? 'dark' : 'light');
+    });
+  </script>
+</body>
+</html>
